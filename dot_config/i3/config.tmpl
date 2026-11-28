@@ -86,9 +86,9 @@ bindsym $mod+Shift+w exec --no-startup-id ~/.local/bin/wallpaper
 
 # sound controls
 bindsym $mod+Ctrl+m exec $term -e 'alsamixer'
-bindsym XF86AudioRaiseVolume exec --no-startup-id ~/.config/i3/scripts/volume_brightness.sh volume_up
-bindsym XF86AudioLowerVolume exec --no-startup-id ~/.config/i3/scripts/volume_brightness.sh volume_down
-bindsym XF86AudioMute        exec --no-startup-id ~/.config/i3/scripts/volume_brightness.sh volume_mute
+bindsym XF86AudioRaiseVolume exec --no-startup-id ~/.local/bin/volume_brightness.sh volume_up
+bindsym XF86AudioLowerVolume exec --no-startup-id ~/.local/bin/volume_brightness.sh volume_down
+bindsym XF86AudioMute        exec --no-startup-id ~/.local/bin/volume_brightness.sh volume_mute
 bindsym XF86AudioPlay        exec --no-startup-id playerctl play-pause
 
 # brightness controls
