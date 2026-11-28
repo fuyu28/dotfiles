@@ -202,6 +202,8 @@ exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 exec nm-applet
 exec xdg-user-dirs-update
 exec /usr/bin/firewall-applet
+# 1Password: SSH agent and commit signing need it running. --silent starts it in the tray.
+exec 1password --silent
 # xprofile sets XDG_CURRENT_DESKTOP=GNOME for i3. LightDM sources it before sway,
 # and fcitx then shows the GNOME Wayland diagnose. Force sway for the IME.
 exec_always env -u GLFW_IM_MODULE XDG_CURRENT_DESKTOP=sway XDG_SESSION_DESKTOP=sway fcitx5 -r -d
