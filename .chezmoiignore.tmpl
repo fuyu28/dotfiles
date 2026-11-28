@@ -11,6 +11,10 @@ Pictures
 .claude/CLAUDE.md
 .codex/AGENTS.md
 {{ end -}}
+{{ if not (lookPath "op") -}}
+# ~/.ssh/config は 1Password から読むので、op がないマシンでは置かない（既存のファイルを残す）
+.ssh/config
+{{ end -}}
 {{ if not .skk -}}
 # SKK を使わないマシンでは設定・辞書を置かない
 .config/fcitx5/conf/skk.conf
