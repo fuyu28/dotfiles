@@ -10,10 +10,17 @@ export HISTFILESIZE=2000
 export TERMINAL=kitty
 #export QT_QPA_PLATFORMTHEME=qt5ct
 
-# SSH エージェントは gcr-ssh-agent（GNOME Keyring と組で使う）。ソケットは chezmoi のスクリプトで有効にしている。
-# ssh でログインしてエージェントを転送しているときは、転送されたほうを使う。
-if [ -z "${SSH_AUTH_SOCK:-}" ] && [ -n "${XDG_RUNTIME_DIR:-}" ]; then
-  export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
+# SSH エージェントは、1Password が入っていれば 1Password のもの、なければ gcr-ssh-agent（GNOME Keyring と組で使う）を使う。
+# gcr のソケットは chezmoi のスクリプトで有効にしている。
+# 1Password のソケットはアプリが起動してから作られ、ログインの時点ではまだないことがあるので、ソケットではなくアプリの有無で決める。
+# gcr-ssh-agent は起動時に systemd のユーザー環境へ自分のソケットを入れるので、SSH_AUTH_SOCK が空かどうかでは決めない。
+# ssh でログインしているときは触らず、転送されたエージェントをそのまま使う。
+if [ -z "${SSH_CONNECTION:-}" ]; then
+  if [ -x /opt/1Password/1password ]; then
+    export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
+  elif [ -z "${SSH_AUTH_SOCK:-}" ] && [ -n "${XDG_RUNTIME_DIR:-}" ]; then
+    export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
+  fi
 fi
 {{- end }}
 
