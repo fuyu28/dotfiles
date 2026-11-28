@@ -70,8 +70,8 @@ bindsym XF86AudioLowerVolume exec ~/.local/bin/volume_brightness.sh volume_down
 bindsym XF86AudioMute exec ~/.local/bin/volume_brightness.sh volume_mute
 bindsym XF86AudioPlay exec playerctl play-pause
 
-bindsym XF86MonBrightnessUp exec brightnessctl set +10% && notify-send "Brightness ↑"
-bindsym XF86MonBrightnessDown exec brightnessctl set 10%- && notify-send "Brightness ↓"
+bindsym XF86MonBrightnessUp exec ~/.local/bin/volume_brightness.sh brightness_up
+bindsym XF86MonBrightnessDown exec ~/.local/bin/volume_brightness.sh brightness_down
 
 bindsym $mod+F2 exec firefox
 bindsym $mod+F3 exec thunar
