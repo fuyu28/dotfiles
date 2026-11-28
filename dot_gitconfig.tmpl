@@ -1,6 +1,6 @@
 [user]
 	name = fuyu
-	email = fuyu28.dev@gmail.com
+	email = {{ .git.email }}
 {{- if eq .chezmoi.os "windows" }}
 [credential "https://github.com"]
 	helper = 
@@ -47,11 +47,12 @@
 {{- end }}
 {{- if stat $opSshSign }}
 [user]
-	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG0oeLfDORxZ89PJ3K60K2p7fDLMuyd1BhsgUy4H6fcg
+	signingkey = {{ .git.signingKey }}
 [gpg]
 	format = ssh
 [gpg "ssh"]
 	program = {{ $opSshSign }}
+	allowedSignersFile = ~/.config/git/allowed_signers
 [commit]
 	gpgsign = true
 [tag]

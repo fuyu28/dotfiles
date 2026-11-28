@@ -1,0 +1,5 @@
+# コミットの署名に使う 1Password の SSH 鍵（Personal の git-signing）の公開鍵。
+# dot_gitconfig.tmpl の signingkey と、署名を検証する ~/.config/git/allowed_signers で使う。
+[git]
+email = "fuyu28.dev@gmail.com"
+signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG0oeLfDORxZ89PJ3K60K2p7fDLMuyd1BhsgUy4H6fcg"
