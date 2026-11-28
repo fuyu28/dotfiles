@@ -1,0 +1,12 @@
+{{- if .gui -}}
+#!/bin/sh
+# SSH エージェントとして gcr-ssh-agent のソケットを有効にする。
+# SSH_AUTH_SOCK は ~/.profile で $XDG_RUNTIME_DIR/gcr/ssh に向けている。
+set -eu
+
+if ! systemctl --user cat gcr-ssh-agent.socket >/dev/null 2>&1; then
+  echo "gcr-ssh-agent skipped: gcr-4 is not installed" >&2
+  exit 0
+fi
+systemctl --user enable --now gcr-ssh-agent.socket
+{{- end }}

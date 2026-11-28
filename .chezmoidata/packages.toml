@@ -181,6 +181,8 @@ pacman = [
   "copyq",
   "dex",
   "ffmpegthumbnailer",
+  "gcr-4",
+  "gnome-keyring",
   "gvfs",
   "gvfs-afc",
   "gvfs-gphoto2",

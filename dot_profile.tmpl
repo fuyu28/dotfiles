@@ -9,6 +9,12 @@ export HISTFILESIZE=2000
 
 export TERMINAL=kitty
 #export QT_QPA_PLATFORMTHEME=qt5ct
+
+# SSH エージェントは gcr-ssh-agent（GNOME Keyring と組で使う）。ソケットは chezmoi のスクリプトで有効にしている。
+# ssh でログインしてエージェントを転送しているときは、転送されたほうを使う。
+if [ -z "${SSH_AUTH_SOCK:-}" ] && [ -n "${XDG_RUNTIME_DIR:-}" ]; then
+  export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
+fi
 {{- end }}
 
 # 自分のコマンドと mise の shims を、システムのコマンドより先に PATH に通す。
