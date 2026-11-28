@@ -91,6 +91,7 @@ pacman = [
   "endeavouros-keyring",
   "endeavouros-mirrorlist",
   "eos-hooks",
+  "eos-hwtool",
   "eos-log-tool",
   "eos-packagelist",
   "eos-rankmirrors",
@@ -123,9 +124,12 @@ pacman = [
   "exfatprogs",
   "f2fs-tools",
   "firewalld",
+  "fprintd",
+  "fwupd",
   "grub",
   "haveged",
   "hdparm",
+  "intel-media-driver",
   "intel-ucode",
   "iptables",
   "iwd",
@@ -160,6 +164,9 @@ pacman = [
   "upower",
   "usb_modeswitch",
   "usbutils",
+  "vpl-gpu-rt",
+  "vulkan-intel",
+  "wireless-regdb",
   "wireplumber",
   "wpa_supplicant",
   "xfsprogs",
@@ -181,6 +188,7 @@ pacman = [
   "copyq",
   "dex",
   "ffmpegthumbnailer",
+  "firewall-applet",
   "gcr-4",
   "gnome-keyring",
   "gvfs",
@@ -191,8 +199,10 @@ pacman = [
   "gvfs-smb",
   "libgsf",
   "libopenraw",
+  "libqalculate",
   "lightdm",
   "lightdm-slick-greeter",
+  "lxtask",
   "mesa-utils",
   "nwg-look",
   "pavucontrol",
@@ -203,6 +213,7 @@ pacman = [
   "thunar-archive-plugin",
   "thunar-volman",
   "tumbler",
+  "webkitgtk-6.0",
   "xarchiver",
   "xclip",
   "xdg-user-dirs",
@@ -217,6 +228,7 @@ pacman = [
   "xorg-xkill",
   "xorg-xrandr",
   "xorg-xrdb",
+  "xorg-xsetroot",
 
   # Japanese input
   "fcitx5",
@@ -225,6 +237,7 @@ pacman = [
   "fcitx5-mozc",
   "fcitx5-qt",
   "fcitx5-skk",
+  "skktools",
 
   # fonts
   "awesome-terminal-fonts",
@@ -254,6 +267,7 @@ pacman = [
   "firefox",
   "gst-libav",
   "gst-plugin-pipewire",
+  "gst-plugin-va",
   "gst-plugins-bad",
   "gst-plugins-ugly",
   "libdvdcss",
@@ -261,7 +275,11 @@ pacman = [
   "zathura",
   "zathura-pdf-mupdf",
 ]
-aur = []
+aur = [
+  "bibata-cursor-theme",
+  "skk-emoji-jisyo",
+  "skk-emoji-jisyo-ja",
+]
 
 # On plain Arch, arc-gtk-theme and qogir-icon-theme are the counterparts.
 [packages.desktop.endeavouros]
@@ -299,7 +317,10 @@ pacman = [
   "xed",
 ]
 aur = [
+  "1password",
+  "slack-desktop",
   "smoothcsv-bin",
+  "stably-orca-bin",
   "zoom",
 ]
 
@@ -312,16 +333,21 @@ pacman = [
   "docker-compose",
   "doxygen",
   "extra-cmake-modules",
+  "libvirt",
+  "opencode",
+  "qemu-full",
   "strace",
 ]
-aur = []
+aur = [
+  "matlab-mpm",
+]
 
 [packages.groups.dev.gui]
 pacman = [
   "libwnck3",
+  "virt-manager",
 ]
 aur = [
-  "cursor-bin",
   "visual-studio-code-bin",
 ]
 
@@ -340,7 +366,9 @@ aur = [
 # extra CLI tools
 [packages.groups.cli]
 pacman = [
+  "aws-cli-v2",
   "binwalk",
+  "dialog",
   "evtest",
   "flatpak",
   "fq",
@@ -350,6 +378,7 @@ pacman = [
   "gping",
   "httpie",
   "img2pdf",
+  "opentofu",
   "picocom",
   "pv",
   "rbw",
@@ -361,8 +390,10 @@ pacman = [
   "termshark",
   "tokei",
   "visidata",
+  "wireguard-tools",
 ]
 aur = [
+  "1password-cli",
   "dtop-bin",
   "neofetch",
   "sabiql",
@@ -423,12 +454,16 @@ pacman = [
   "i3blocks",
   "network-manager-applet",
   "polkit-gnome",
+  "qt6-wayland",
+  "satty",
   "slurp",
   "sway",
   "swaybg",
   "swayidle",
   "swaylock",
+  "wev",
   "wl-clipboard",
+  "wl-mirror",
   "xdg-desktop-portal-gtk",
   "xdg-desktop-portal-wlr",
   "xorg-xwayland",
