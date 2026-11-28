@@ -1,0 +1,20 @@
+# 1Password の SSH エージェントが ssh のログインで差し出す鍵。ここに書いた項目だけを出す
+# ssh は鍵を順に試し、サーバーの試行の上限（ふつう 6 回）を超えると切られるので、ログインに使う鍵だけを書く
+# op-ssh-sign もこの一覧にある鍵でしか署名しないので、署名専用の git-signing も書く。ログインでは試させたくないので最後に置く
+# laptop-manjaro-fuyu は使わなくなった鍵なので書かない
+
+[[ssh-keys]]
+item = "laptop-eos-fuyu"
+vault = "Personal"
+
+[[ssh-keys]]
+item = "desktop-eos-fuyu"
+vault = "Personal"
+
+[[ssh-keys]]
+item = "aws-academy-ec2"
+vault = "Personal"
+
+[[ssh-keys]]
+item = "git-signing"
+vault = "Personal"
