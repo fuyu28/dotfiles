@@ -13,7 +13,7 @@ prefix_rule(
 
 # git の書き込み・履歴の書き換え
 prefix_rule(
-    pattern = ["git", ["commit", "push", "reset", "rebase", "merge", "cherry-pick", "revert", "clean", "restore", "checkout", "switch", "stash", "branch", "tag", "am", "apply", "pull", "fetch", "rm", "mv", "add"]],
+    pattern = ["git", ["push","reset", "rebase", "merge", "cherry-pick", "revert", "clean", "restore", "checkout", "switch", "stash", "branch", "tag", "am", "apply", "pull", "fetch", "rm", "mv", "add"]],
     decision = "prompt",
     justification = "リポジトリの状態を変える git 操作は確認する",
 )
@@ -37,7 +37,9 @@ prefix_rule(pattern = ["gh", "repo", ["create", "delete", "edit", "fork", "clone
 prefix_rule(pattern = ["gh", ["release", "workflow", "secret", "variable", "auth", "gist", "label", "ssh-key", "gpg-key", "extension", "codespace", "config", "alias", "cache", "ruleset", "project"]], decision = "prompt")
 
 # ツールのインストール
-prefix_rule(pattern = [["mise", "winget", "brew", "pacman", "paru", "yay", "scoop", "choco"]], decision = "prompt", justification = "ツールのインストールや更新は確認する")
+prefix_rule(pattern = [["winget", "brew", "pacman", "paru", "yay", "scoop", "choco"]], decision = "prompt", justification = "ツールのインストールや更新は確認する")
+# mise はタスクの実行（mise run）にも使うので、インストールと設定を変えるものだけを確認する
+prefix_rule(pattern = ["mise", ["install", "i", "use", "u", "upgrade", "up", "uninstall", "unuse", "prune", "link", "plugins", "self-update", "trust", "settings"]], decision = "prompt", justification = "ツールのインストールや更新は確認する")
 prefix_rule(pattern = [["npm", "pnpm", "bun", "yarn"], ["install", "i", "add", "update", "upgrade", "remove", "uninstall"]], decision = "prompt")
 prefix_rule(pattern = [["pip", "pip3", "pipx", "cargo", "go"], ["install", "uninstall"]], decision = "prompt")
 prefix_rule(pattern = ["uv", ["add", "remove", "pip", "tool", "python"]], decision = "prompt")
