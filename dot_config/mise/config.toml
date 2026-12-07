@@ -10,6 +10,14 @@ shellcheck = { version = "latest", os = ["unix"] }
 usage = "latest"
 uv = "latest"
 
+# 自分のリポジトリの worktree は、作るたびに mise trust を求められないようにする。
+# ~/ghq 全体にすると、clone した他人のリポジトリの mise.toml まで確かめずに信頼するので、worktree の置き場所に限る
+[settings]
+trusted_config_paths = [
+  "~/orca/workspaces/cloudlaunch_v3",
+  "~/ghq/github.com/fuyu28/cloudlaunch_v3.worktrees",
+]
+
 # git worktree を作り、.worktreeinclude に書いたファイル（.env など）を元のチェックアウトからコピーする。
 # Orca や Claude Code の worktree と同じ .worktreeinclude を使う。既定の作成先は ../<repo>.worktrees/<branch>
 [tasks.wt]
