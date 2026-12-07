@@ -1,5 +1,5 @@
 [tools]
-claude-code = { version = "latest", os = ["unix"] }
+claude-code = "latest"
 codex = "latest"
 go = "latest"
 node = "latest"
