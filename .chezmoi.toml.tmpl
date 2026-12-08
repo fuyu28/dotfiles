@@ -11,7 +11,7 @@ gui = {{ $gui }}
 {{- if $gui }}
 {{- /* 解像度などマシン固有の値は role で切り替える */}}
 role = {{ promptChoiceOnce . "role" "Machine role" (list "desktop" "laptop") | quote }}
-skk = {{ promptBoolOnce . "skk" "Use SKK for Japanese input (false: mozc)" true }}
+skk = {{ promptBoolOnce . "skk" "Use SKK for Japanese input (false: mozc)" false }}
 {{- /* 選択肢は .chezmoidata/packages.toml の packages.desktops に合わせる */}}
 desktops = {{ promptMultichoiceOnce . "desktops" "Desktops to set up" (list "i3" "sway" "kde") (list "i3" "sway") | toToml }}
 {{- else }}
