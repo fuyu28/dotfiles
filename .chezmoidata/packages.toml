@@ -45,6 +45,7 @@ pacman = [
   "eza",
   "ghq",
   "git",
+  "git-lfs",
   "github-cli",
   "hwinfo",
   "inetutils",
