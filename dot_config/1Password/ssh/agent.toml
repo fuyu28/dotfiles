@@ -7,9 +7,5 @@ item = "laptop-eos-fuyu"
 vault = "Personal"
 
 [[ssh-keys]]
-item = "desktop-eos-fuyu"
-vault = "Personal"
-
-[[ssh-keys]]
 item = "aws-academy-ec2"
 vault = "Personal"
