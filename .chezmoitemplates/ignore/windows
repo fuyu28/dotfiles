@@ -1,3 +1,4 @@
 # Windows 専用の配置先（Linux / macOS では除外）
 # ディレクトリはディレクトリ名ごと除外し、空ディレクトリも作らせない
+AppData
 Documents

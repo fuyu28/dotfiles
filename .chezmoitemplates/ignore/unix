@@ -1,5 +1,6 @@
 # Linux / macOS 共通の配置先（Windows では除外）
 # ディレクトリはディレクトリ名ごと除外し、空ディレクトリも作らせない
+.config/1Password
 .config/btop
 .icons
 .latexmkrc
