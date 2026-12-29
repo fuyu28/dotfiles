@@ -3,7 +3,7 @@
 # laptop-manjaro-fuyu は使わなくなった鍵なので書かない
 
 [[ssh-keys]]
-item = "laptop-eos-fuyu"
+item = "fuyu-ssh"
 vault = "Personal"
 
 [[ssh-keys]]
