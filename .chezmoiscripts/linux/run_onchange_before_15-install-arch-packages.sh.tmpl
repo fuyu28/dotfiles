@@ -2,6 +2,7 @@
 {{- /* パッケージの一覧と、どのテーブルを入れるかは .chezmoidata/packages.toml にある */ -}}
 {{- $gui := .gui -}}
 {{- $eos := includeTemplate "host/endeavouros" . | eq "true" -}}
+{{- $laptop := eq .role "laptop" -}}
 {{- $tables := list .packages.base -}}
 {{- if not (includeTemplate "host/wsl" . | eq "true") -}}
 {{-   $tables = append $tables .packages.hardware -}}
@@ -18,7 +19,7 @@
 {{- $pacman := list -}}
 {{- $aur := list -}}
 {{- range $tables -}}
-{{-   $r := includeTemplate "arch/collect-packages" (dict "table" . "gui" $gui "eos" $eos) | fromJson -}}
+{{-   $r := includeTemplate "arch/collect-packages" (dict "table" . "gui" $gui "eos" $eos "laptop" $laptop) | fromJson -}}
 {{-   with $r.pacman }}{{ $pacman = concat $pacman . }}{{ end -}}
 {{-   with $r.aur }}{{ $aur = concat $aur . }}{{ end -}}
 {{- end -}}
@@ -49,8 +50,9 @@ if [[ -n $missing_pacman ]]; then
 fi
 if [[ -n $missing_aur ]]; then
   if command -v paru >/dev/null; then
+    # AUR は誰でも公開できるので、--noconfirm を付けずに PKGBUILD を確かめてから入れる
     # shellcheck disable=SC2086
-    paru -S --needed --noconfirm $missing_aur
+    paru -S --needed --review $missing_aur
   else
     # Arch Linux には paru が公式リポジトリにないので、入れるまで AUR は飛ばす
     printf '%s\n' "AUR packages skipped: paru is not installed:" "$missing_aur" >&2

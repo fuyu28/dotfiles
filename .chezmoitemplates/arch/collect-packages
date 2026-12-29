@@ -1,14 +1,14 @@
 {{- /*
   packages.toml の 1 テーブル分のパッケージを {"pacman": [...], "aur": [...]} の JSON で出す。
-  .gui / .eos が真なら、サブテーブル gui / endeavouros の分も足す。
+  .gui / .eos / .laptop が真なら、サブテーブル gui / endeavouros / laptop の分も足す。
   includeTemplate はデータを複製して渡すので、結果は出力の JSON で受け取る。
-  呼び出し: includeTemplate "arch/collect-packages" (dict "table" $t "gui" $gui "eos" $eos) | fromJson
+  呼び出し: includeTemplate "arch/collect-packages" (dict "table" $t "gui" $gui "eos" $eos "laptop" $laptop) | fromJson
 */ -}}
 {{- $pacman := get .table "pacman" | default list -}}
 {{- $aur := get .table "aur" | default list -}}
-{{- range $sub, $on := dict "gui" .gui "endeavouros" .eos -}}
+{{- range $sub, $on := dict "gui" .gui "endeavouros" .eos "laptop" .laptop -}}
 {{-   if and $on (hasKey $.table $sub) -}}
-{{-     $r := includeTemplate "arch/collect-packages" (dict "table" (index $.table $sub) "gui" $.gui "eos" $.eos) | fromJson -}}
+{{-     $r := includeTemplate "arch/collect-packages" (dict "table" (index $.table $sub) "gui" $.gui "eos" $.eos "laptop" $.laptop) | fromJson -}}
 {{-     with $r.pacman }}{{ $pacman = concat $pacman . }}{{ end -}}
 {{-     with $r.aur }}{{ $aur = concat $aur . }}{{ end -}}
 {{-   end -}}

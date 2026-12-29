@@ -11,6 +11,7 @@
 # Each table has pacman and aur lists, and may have sub-tables that add more:
 #   <table>.gui           only with gui = true
 #   <table>.endeavouros   only on EndeavourOS (its own repository has these)
+#   <table>.laptop        only with role = "laptop"
 # Sub-tables can nest, e.g. packages.desktop.endeavouros.
 
 [packages.base]
@@ -124,12 +125,9 @@ pacman = [
   "exfatprogs",
   "f2fs-tools",
   "firewalld",
-  "fprintd",
-  "fwupd",
   "grub",
   "haveged",
   "hdparm",
-  "intel-media-driver",
   "intel-ucode",
   "iptables",
   "iwd",
@@ -164,9 +162,6 @@ pacman = [
   "upower",
   "usb_modeswitch",
   "usbutils",
-  "vpl-gpu-rt",
-  "vulkan-intel",
-  "wireless-regdb",
   "wireplumber",
   "wpa_supplicant",
   "xfsprogs",
@@ -177,6 +172,18 @@ aur = []
 [packages.hardware.endeavouros]
 pacman = [
   "eos-dracut",
+]
+
+# fingerprint reader, firmware updates, Intel iGPU, Wi-Fi
+[packages.hardware.laptop]
+pacman = [
+  "fprintd",
+  "fwupd",
+  "gst-plugin-va",
+  "intel-media-driver",
+  "vpl-gpu-rt",
+  "vulkan-intel",
+  "wireless-regdb",
 ]
 
 # shared by every desktop session
@@ -237,7 +244,6 @@ pacman = [
   "fcitx5-mozc",
   "fcitx5-qt",
   "fcitx5-skk",
-  "skktools",
 
   # fonts
   "awesome-terminal-fonts",
@@ -267,7 +273,6 @@ pacman = [
   "firefox",
   "gst-libav",
   "gst-plugin-pipewire",
-  "gst-plugin-va",
   "gst-plugins-bad",
   "gst-plugins-ugly",
   "libdvdcss",
@@ -276,9 +281,7 @@ pacman = [
   "zathura-pdf-mupdf",
 ]
 aur = [
-  "bibata-cursor-theme",
   "skk-emoji-jisyo",
-  "skk-emoji-jisyo-ja",
 ]
 
 # On plain Arch, arc-gtk-theme and qogir-icon-theme are the counterparts.
@@ -334,12 +337,16 @@ pacman = [
   "doxygen",
   "extra-cmake-modules",
   "libvirt",
-  "opencode",
   "qemu-full",
   "strace",
 ]
 aur = [
   "matlab-mpm",
+]
+
+[packages.groups.dev.laptop]
+pacman = [
+  "opencode",
 ]
 
 [packages.groups.dev.gui]
@@ -368,7 +375,6 @@ aur = [
 pacman = [
   "aws-cli-v2",
   "binwalk",
-  "dialog",
   "evtest",
   "flatpak",
   "fq",
@@ -461,14 +467,18 @@ pacman = [
   "swaybg",
   "swayidle",
   "swaylock",
-  "wev",
   "wl-clipboard",
-  "wl-mirror",
   "xdg-desktop-portal-gtk",
   "xdg-desktop-portal-wlr",
   "xorg-xwayland",
 ]
 aur = []
+
+# mirroring to a projector
+[packages.desktops.sway.laptop]
+pacman = [
+  "wl-mirror",
+]
 
 [packages.desktops.kde]
 pacman = [
