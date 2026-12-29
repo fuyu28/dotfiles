@@ -77,3 +77,9 @@ foreach ($line in Get-Content $include) {
   }
 }
 '''
+
+# VS Code の設定は Settings Sync で配る。これは履歴用のコピーを dotfiles-private に書き出すだけで、コミットは手動で行う
+[tasks.vscode-backup]
+description = "VS Code の設定と拡張機能の一覧を dotfiles-private に書き出す"
+dir = "~/.local/share/dotfiles-private"
+run = ["uv run --script vscode/backup.py", "git status --short vscode"]
